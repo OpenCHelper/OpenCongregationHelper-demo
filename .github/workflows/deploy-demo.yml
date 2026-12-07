@@ -65,7 +65,7 @@ jobs:
     name: Deploy
     needs: check
     if: needs.check.outputs.deploy == 'true'
-    uses: OpenCHelper/OpenCongregationHelper/.github/workflows/deploy-ftp-reusable.yml@ccr-2daa8fbe-azp15y
+    uses: OpenCHelper/OpenCongregationHelper/.github/workflows/deploy-ftp-reusable.yml@main
     # The deployment workflow finds its own commit from an OIDC token, to run its own actions whatever release it deploys
     permissions:
       contents: read

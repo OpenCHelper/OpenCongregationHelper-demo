@@ -65,7 +65,11 @@ jobs:
     name: Deploy
     needs: check
     if: needs.check.outputs.deploy == 'true'
-    uses: OpenCHelper/OpenCongregationHelper/.github/workflows/upload-altervista-reusable.yml@main
+    uses: OpenCHelper/OpenCongregationHelper/.github/workflows/deploy-ftp-reusable.yml@ccr-2daa8fbe-azp15y
+    # The deployment workflow finds its own commit from an OIDC token, to run its own actions whatever release it deploys
+    permissions:
+      contents: read
+      id-token: write
     with:
       repository: OpenCHelper/OpenCongregationHelper
       ref: ${{ needs.check.outputs.tag }}
@@ -78,6 +82,10 @@ jobs:
       environment-folder: demo
       # The space also hosts the PR previews of OpenCongregationHelper: keep them in its router
       router-previews: true
+      # Altervista picks the PHP version from the `AddHandler` line of the router of the space: the SPACE_PHP_HANDLER
+      # repository variable, otherwise PHP 8.2 (update it with the `.php-version` of OpenCongregationHelper)
+      php-handler: ${{ vars.SPACE_PHP_HANDLER || 'av-php82' }}
+      site-url: https://ochdemo.altervista.org
       # Scheduler cron job on cron-job.org, with the CRON_JOB_ORG_API_KEY secret of the DEMO environment: every 5
       # minutes from 8:00 to 22:55 (Rome time) on weekdays, like the PR previews, whose scheduled tasks are all due then
       cron-folder: (Demo)
